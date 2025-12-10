@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo Online - Raique</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap');
+        
+        /* Variáveis de Cor (Tema Marrom) */
+        :root {
+            /* Cores atualizadas */
+            --light-brown: #FAF6F0; /* Bege Suave/Off-White (Fundo Padrão - Claro) */
+            --subtle-light: #EBE4D9; /* Tom de Cinza/Bege Sutil (Tema Claro) */
+            
+            /* Cores Mantidas e Cores Vibrantes (Hover) */
+            --medium-brown: #A36F4E; 
+            --dark-brown: #3C2F2F; 
+            --vibrant-brown-light: #C08D64; /* Marrom mais vibrante/claro para hover */
+            --vibrant-brown-dark: #6F4E37; /* Marrom escuro vibrante para hover/texto */
+            --text-dark: #333333; 
+            --text-light: #F0F0F0;
+            --navbar-dark: rgba(36, 29, 29, 0.95); /* Para a Navbar transparente */
+            --subtle-dark: #4A3C3C; /* Fundo sutil escuro para cards */
+        }
+
+        /* --- Tema Padrão (Claro - Marrom Claro) --- */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light-brown);
+            position: relative;
+            transition: background-color 0.5s, color 0.5s; /* Transição suave */
+        }
+
+        /* --- Tema Escuro (Marrom Escuro) --- */
+        body.dark-theme {
+            color: var(--text-light);
+            background-color: var(--dark-brown);
+        }
+        
+        body.dark-theme .bg-light {
+            background-color: var(--subtle-dark) !important;
+        }
+
+        body.dark-theme .card,
+        body.dark-theme .skill-card,
+        body.dark-theme .contact-info-card {
+            background-color: var(--subtle-dark) !important;
+            color: var(--text-light);
+            border: 1px solid var(--medium-brown) !important;
+        }
+
+        body.dark-theme .text-muted,
+        body.dark-theme .text-secondary {
+            color: var(--text-light) !important;
+            opacity: 0.8;
+        }
+
+        body.dark-theme .contact-link {
+            text-decoration-color: var(--text-light);
+            color: var(--text-light) !important;
+        }
+
+        /* --- Banner Profissional --- */
+        #inicio {
+            background-image: linear-gradient(to bottom, rgba(60, 47, 47, 0.9), rgba(163, 111, 78, 0.9)), url('https://images.unsplash.com/photo-1605379399642-870262d3d051?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080&fit=crop');
+            background-position: center center;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 -50px 100px -20px var(--dark-brown);
+            border-bottom: 3px solid var(--medium-brown);
+        }
+
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            text-transform: uppercase;
+        }
+
+        /* Efeito de digitação com Glitch */
+        .hero-title-typing::after {
+            content: '|';
+            position: absolute;
+            right: -5px;
+            animation: blink-caret .75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: white; }
+        }
+
+        /* Efeito de Brilho na Foto */
+        .profile-photo {
+            border-radius: 50%;
+            border: 5px solid var(--medium-brown);
+            box-shadow: 0 0 20px var(--medium-brown);
+            animation: pulse-border 2s infinite ease-in-out;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            object-position: 50% 30%;
+        }
+        
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 10px var(--medium-brown); }
+            50% { box-shadow: 0 0 25px var(--medium-brown), 0 0 50px var(--medium-brown); }
+            100% { box-shadow: 0 0 10px var(--medium-brown); }
+        }
+
+        /* --- Botão "Ver Portfólio" --- */
+        .btn-custom {
+            /* Gradiente de Marrom Médio para Marrom Escuro */
+            background-image: linear-gradient(45deg, var(--medium-brown), var(--dark-brown));
+            border: none;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            /* Inversão do gradiente no hover */
+            background-image: linear-gradient(45deg, var(--dark-brown), var(--medium-brown));
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* --- Navbar e Links --- */
+        .navbar-scrolled {
+            background-color: var(--navbar-dark) !important;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+            transition: background-color 0.3s ease;
+        }
+        
+        .navbar-dark .navbar-nav .nav-link {
+            color: var(--text-light); /* Cor do texto padrão da navbar */
+        }
+
+        .nav-link.active {
+            font-weight: 600;
+            color: var(--medium-brown) !important; /* Destaque com o Marrom Médio */
+        }
+
+        .nav-link:hover {
+            color: var(--medium-brown) !important; /* Destaque com o Marrom Médio */
+        }
+
+        /* Estilo do botão de tema */
+        #theme-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-light); 
+            font-size: 1.5rem;
+            padding: 0.5rem;
+            margin-left: 1rem;
+            transition: color 0.3s;
+        }
+
+        #theme-toggle-btn:hover {
+            color: var(--medium-brown);
+        }
+
+        /* --- Títulos e Destaques --- */
+        .section-icon {
+            color: var(--medium-brown);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Estilo Base do Skill Card --- */
+        .skill-card {
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border 0.4s ease; /* Transição mais suave */
+            background-color: white;
+            border: 1px solid var(--subtle-light);
+            cursor: pointer; /* Indica que é interativo */
+        }
+        
+        /* --- Animação ao Passar o Mouse (Hover Effect) --- */
+        .skill-card:hover {
+            transform: scale(1.05) translateY(-5px); /* Leve aumento e subida */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), 0 0 15px var(--medium-brown); /* Sombra mais profunda e pulsação marrom */
+            border: 1px solid var(--medium-brown);
+        }
+        
+        /* Ajuste de cor dos ícones dentro do card */
+        .skill-card .fa-4x, .skill-card .fa-tools, .skill-card .fa-lightbulb, .skill-card .fa-brain, .skill-card .fa-users, .skill-card .fa-hourglass-half {
+            color: var(--medium-brown);
+            transition: color 0.4s ease; /* Transição para cor do ícone */
+        }
+
+        /* Efeito adicional no ícone ao passar o mouse */
+        .skill-card:hover .fa-4x, .skill-card:hover .fa-tools, .skill-card:hover .fa-lightbulb, .skill-card:hover .fa-brain, .skill-card:hover .fa-users, .skill-card:hover .fa-hourglass-half {
+            color: var(--dark-brown); /* Escurece um pouco o ícone para destaque */
+        }
+
+        /* Ajuste para o tema escuro */
+        body.dark-theme .skill-card {
+             border: 1px solid var(--subtle-dark) !important;
+        }
+        
+        body.dark-theme .skill-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px var(--medium-brown);
+        }
+
+        /* Portfólio Badges */
+        #portifolio .badge.bg-danger {
+            background-color: var(--medium-brown) !important;
+        }
+        
+        #portifolio .badge.bg-secondary {
+            background-color: var(--dark-brown) !important;
+        }
+        
+        #portifolio .badge.bg-dark {
+            background-color: var(--medium-brown) !important;
+        }
+
+        /* Botão Outline */
+        .btn-outline-primary {
+            color: var(--medium-brown);
+            border-color: var(--medium-brown);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--medium-brown);
+            color: white;
+        }
+        
+        /* Contato Info Cards */
+        .contact-info-card {
+            background-color: white;
+        }
+
+        .contact-info-card h4 {
+            color: var(--dark-brown);
+        }
+
+        .contact-info-card i {
+            color: var(--medium-brown);
+        }
+        
+        .contact-link {
+            text-decoration-color: var(--text-dark);
+        }
+        
+        /* --- Formação (Timeline) - Novo Estilo --- */
+        .timeline-item {
+            margin-bottom: 3rem; /* Aumenta a distância entre os cartões */
+            position: relative;
+        }
+
+        /* Estilo do Card dentro da Formação (Herda a aparência do card de habilidade) */
+        #formacao .card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease; /* Transição para o hover */
+            border: 1px solid var(--subtle-light);
+            cursor: pointer;
+        }
+
+        /* Animação ao passar o mouse */
+        #formacao .card:hover {
+            transform: translateY(-5px); /* Efeito de flutuação */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15), 0 0 10px var(--medium-brown); /* Sombra e pulsação marrom */
+            border-color: var(--medium-brown);
+        }
+
+        /* Ajuste de cor para tema escuro */
+        body.dark-theme #formacao .card {
+            border: 1px solid var(--subtle-dark) !important;
+        }
+        
+        body.dark-theme #formacao .card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 10px var(--medium-brown);
+        }
+
+        /* --- NOVO CSS PARA IDIOMAS --- */
+        .language-level-card {
+            background-color: var(--medium-brown); /* Fundo Marrom Médio */
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            transition: all 0.4s ease; /* Transição para o hover */
+            cursor: pointer;
+        }
+        
+        /* HOVER: Card de Idioma */
+        .language-level-card:hover {
+            background-color: var(--vibrant-brown-light); /* Cor mais clara e vibrante no hover */
+            transform: scale(1.03); /* Leve aumento de escala */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), 0 0 20px var(--vibrant-brown-dark); /* Sombra e brilho vibrante */
+        }
+        
+        body.dark-theme .language-level-card {
+            background-color: var(--subtle-dark); /* Fundo sutil escuro no tema dark */
+            color: var(--text-light);
+        }
+        
+        /* HOVER TEMA DARK: Card de Idioma */
+        body.dark-theme .language-level-card:hover {
+            background-color: var(--dark-brown);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5), 0 0 20px var(--medium-brown); /* Brilho marrom no escuro */
+        }
+
+        /* --- Estilo para o Gráfico de Barras de Habilidade (Inglês) --- */
+        .skill-bar {
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease; /* Transição para o hover */
+        }
+
+        .skill-bar-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: var(--text-dark); /* Cor do texto padrão */
+            transition: color 0.3s ease;
+        }
+
+        body.dark-theme .skill-bar-label {
+            color: var(--text-light); /* Cor do texto claro no tema dark */
+        }
+        
+        /* HOVER: Rótulo da barra de skill */
+        .skill-bar:hover .skill-bar-label {
+            color: var(--vibrant-brown-dark); /* Texto mais escuro e vibrante no hover */
+        }
+
+        .progress {
+            height: 15px;
+            border-radius: 5px;
+            background-color: var(--subtle-light); /* Fundo claro da barra */
+            transition: all 0.3s ease;
+        }
+        
+        /* HOVER: Container da Barra de Progresso */
+        .skill-bar:hover .progress {
+            height: 18px; /* Aumenta a altura */
+            border: 1px solid var(--vibrant-brown-dark); /* Borda de destaque vibrante */
+            box-shadow: 0 0 5px rgba(163, 111, 78, 0.5); /* Leve brilho */
+        }
+
+
+        .progress-bar-custom {
+            background-color: var(--medium-brown); /* Cor de preenchimento Marrom Médio */
+            transition: width 1s ease-in-out, background-color 0.3s ease; /* Transição suave para o preenchimento e cor */
+        }
+        
+        /* HOVER: Preenchimento da Barra de Progresso */
+        .skill-bar:hover .progress-bar-custom {
+            background-color: var(--vibrant-brown-dark); /* Cor de preenchimento mais escura e vibrante no hover */
+        }
+
+        body.dark-theme .progress {
+            background-color: rgba(255, 255, 255, 0.2); /* Fundo da barra transparente no tema dark */
+        }
+        
+        /* HOVER TEMA DARK: Container da Barra de Progresso */
+        body.dark-theme .skill-bar:hover .progress {
+             border: 1px solid var(--vibrant-brown-light); /* Borda clara no escuro */
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#main-navbar" data-bs-offset="100">
+    
+    <div id="particles-js" style="position: absolute; width: 100%; height: 100%; z-index: -1;"></div>
+
+    <nav id="main-navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Raique dos Santos Almeida</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#formacao">Cursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portifolio">Portfólio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                    <li class="nav-item">
+                        <button id="theme-toggle-btn" class="btn btn-link" aria-label="Alternar Tema Claro/Escuro">
+                            <i class="fas fa-laptop-code"></i> 
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="text-white text-center d-flex align-items-center justify-content-center">
+        <div class="container hero-content">
+            <div class="d-flex flex-column align-items-center">
+                <img src="img/perfil.jpg" class="profile-photo mb-4" alt="Foto de perfil de Raique" data-aos="zoom-in">
+                
+                <h1 class="display-3 mb-2 hero-title-typing" data-text="Olá, eu sou o Raique" data-aos="fade-up" data-aos-delay="200">
+                    Olá, eu sou o Raique
+                </h1>
+                <p class="lead mb-4" data-aos="fade-up" data-aos-delay="400"> Desenvolvedor Full Stack | Jovem Aprendiz | Desenvolvedor Back-end e Técnico em Mecânica</p>
+                <div class="hero-social-icons mb-4" data-aos="fade-up" data-aos-delay="600">
+                    <a href="https://www.linkedin.com/in/raique-dos-santos-965458389/" class="mx-3 text-white"><i class="fab fa-linkedin fa-2x"></i></a>
+                    <a href="mailto:santos27rai@gmail.com" class="mx-3 text-white"><i class="fas fa-envelope fa-2x"></i></a>
+                </div>
+                <a href="#portifolio" class="btn btn-custom btn-lg" data-aos="fade-up" data-aos-delay="800">Ver Portfólio</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="sobre" class="py-5">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title text-center mb-5">Sobre Mim</h2>
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <p class="lead mb-4">
+                            Olá! Me chamo Raique <strong></strong> e estou no início da minha jornada profissional, meu objetivo é atuar em áreas técnicas, administrativas ou jovem aprendiz, aplicando todos os meus conhecimentos, com foco em aprendizado contínuo.
+                        </p>
+                        <p>
+                            Tenho uma base sólida em <strong>Mecânica de Motor Ciclo Otto</strong>, onde aprendi a diagnosticar e resolver problemas em vários sistemas diferentes. Essa experiência me deu um forte raciocínio lógico, atenção aos detalhes e uma mentalidade prática, competências em que prezo em aplicar sempre. 
+                        </p>
+                        <p>
+                            Com o curso de Back-end e Full Stack, estou transformando essa lógica em código, aprendendo a construir sistemas robustos e eficientes com Python e Node.js. Tenho sede de aprender e estou pronto para usar meu potencial para crescer e contribuir muito.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="habilidades" class="py-5 bg-light">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title text-center mb-5">Habilidades</h2>
+                
+                <div class="row text-center gy-4 mb-5">
+                    <h3 class="text-center text-secondary mb-4"><i class="fas fa-code me-2"></i> Hard Skills (Técnicas)</h3>
+                    <div class="col-6 col-md-3" data-aos="flip-up">
+                        <div class="card h-100 skill-card p-3">
+                            <i class="fab fa-php fa-4x mb-3"></i>
+                            <h5 class="fw-bold">PHP</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="100">
+                        <div class="card h-100 skill-card p-3">
+                            <i class="fab fa-html5 fa-4x mb-3"></i>
+                            <h5 class="fw-bold">HTML</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="200">
+                        <div class="card h-100 skill-card p-3">
+                            <i class="fas fa-database fa-4x mb-3"></i>
+                            <h5 class="fw-bold">Bancos de Dados</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="300">
+                        <div class="card h-100 skill-card p-3">
+                            <i class="fas fa-tools fa-4x mb-3"></i>
+                            <h5 class="fw-bold">Mecânica</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row text-center gy-4 mb-5">
+                    <h3 class="text-center text-secondary mb-4"><i class="fas fa-handshake me-2"></i> Soft Skills (Comportamentais)</h3>
+                    <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="400">
+                        <div class="card h-100 skill-card p-3">
+                            <i class="fas fa-lightbulb fa-4x mb-3"></i>
+                            <h5 class="fw-bold">Resolução de Problemas</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="500">
+                        <div class="card h-100 skill-card p-3">
+                            <i class="fas fa-brain fa-4x mb-3"></i>
+                            <h5 class="fw-bold">Pensamento Lógico</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="600">
+                        <div class="card h-100 skill-card p-3">
+                            <i class="fas fa-users fa-4x mb-3"></i>
+                            <h5 class="fw-bold">Trabalho em Equipe</h5>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="flip-up" data-aos-delay="700">
+                        <div class="card h-100 skill-card p-3">
+                            <i class="fas fa-hourglass-half fa-4x mb-3"></i>
+                            <h5 class="fw-bold">Responsabilidade</h5>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr class="my-5 border-3">
+
+                <h3 class="text-center text-secondary mb-5"><i class="fas fa-language me-2"></i> Nível de Idioma: Inglês</h3>
+
+                <div class="row justify-content-center mb-5" data-aos="fade-up">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="language-level-card text-center">
+                            <i class="fas fa-book-reader fa-3x mb-2"></i>
+                            <h4 class="fw-bold mb-0">Inglês Básico</h4>
+                            <p class="mb-0">Capacidade de entender frases básicas e participar de conversas simples.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="skill-bar" data-aos="fade-up" data-aos-delay="100">
+                            <span class="skill-bar-label">Leitura</span>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-custom" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar" data-aos="fade-up" data-aos-delay="200">
+                            <span class="skill-bar-label">Interpretação (Compreensão Auditiva)</span>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-custom" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar" data-aos="fade-up" data-aos-delay="300">
+                            <span class="skill-bar-label">Pronúncia (Conversação)</span>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-custom" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">65%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+        </section>
+
+        <section id="formacao" class="py-5">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title text-center mb-5">Meus Cursos</h2> <div class="timeline">
+                    
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="card shadow-sm p-4">
+                            <h3 class="card-title h5">Curso de Desenvolvedor Full-Stack</h3>
+                            <p class="text-muted"><i class="fas fa-calendar-alt me-1"></i> [Dezembro/2025] Início - [Maio/2026] Fim</p>
+                            <p class="card-text">Estudando as competências de desenvolvimento front-end e back-end. Focado em integrar interfaces dinâmicas (HTML, CSS, JavaScript) com a lógica de negócios robusta no lado do servidor (Python, Node.js).</p>
+                            <p class="card-text"><small class="text-muted">Tecnologias: HTML5, CSS3, JavaScript, React/Vue, Python, Node.js, Bancos de Dados</small></p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="card shadow-sm p-4">
+                            <h3 class="card-title h5">Curso de Programador Back-end</h3>
+                            <p class="text-muted"><i class="fas fa-calendar-alt me-1"></i> [Julho/2025] Início - [Dezembro/2025] Fim</p>
+                            <p class="card-text">Noções básicas de banco de dados, lógica de programação e fundamentos introdutórios de Back-End. Estou em constante aprendizado, e desenvolvendo projetos utilizando as melhores práticas de desenvolvimento.</p>
+                            <p class="card-text"><small class="text-muted">Tecnologias: HTML5, CSS3, PHP e MySQL</small></p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="card shadow-sm p-4">
+                            <h3 class="card-title h5">Curso de Mecânica de Motor Ciclo Otto</h3>
+                            <p class="text-muted"><i class="fas fa-calendar-alt me-1"></i> [Fevereiro/2025] Início - [Junho/2025] Fim</p>
+                            <p class="card-text">Neste curso, adquiri conhecimento profundo sobre o funcionamento e a manutenção de motores. Essa experiência me ensinou a pensar de forma lógica, a ser metódico no diagnóstico de problemas e a ter uma grande atenção aos detalhes.</p>
+                            <p class="card-text"><small class="text-muted">Competências: Diagnóstico de Falhas, Manutenção, Motores e Circuitos Mecânicos</small></p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="portifolio" class="py-5 bg-light">
+            <div class="container" data-aos="fade-up">
+                <h2 class="section-title text-center mb-5">Meu Projeto de Destaque</h2>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8" data-aos="zoom-in-up">
+                        <div class="card h-100 shadow-sm">
+                            <img src="img/vortexnarrativo.jpeg" class="card-img-top" alt="Imagem do Projeto de Destaque">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold">Site Vortex Narrativo</h5>
+                                <p class="card-text lead my-4">
+                                    Durante meu curso de Back-End, como projeto desenvolvi um site responsivo para amantes de livros. O projeto (em andamento) inclui funcionalidades de cadastro, autenticação e um sistema de gerenciamento de conteúdo para os leitores.
+                                </p>
+                                <div class="mb-3">
+                                    <span class="badge bg-danger me-1">Node.js</span>
+                                    <span class="badge bg-secondary me-1">Express</span>
+                                    <span class="badge bg-dark">JWT</span>
+                                    <span class="badge bg-info text-dark">MongoDB</span>
+                                </div>
+                                <a href="https://raique27.github.io/Vortex-Narrativo/" class="btn btn-outline-primary mt-2" target="_blank">Ver Repositório no GitHub <i class="fab fa-github ms-2"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="py-5">
+    <div class="container" data-aos="fade-up">
+        
+        <h2 class="section-title text-center mb-5">Vamos nos Conectar?</h2>
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <p class="lead text-muted">
+                    Se você valoriza um profissional com lógica apurada, proatividade e sede por aprendizado, estou pronto para somar e agarrar novas oportunidades.
+                </p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10"> <div class="row g-4"> <div class="col-md-6" data-aos="flip-left" data-aos-delay="100">
+                        <div class="contact-info-card p-4 shadow-sm h-100">
+                            <i class="fas fa-envelope fa-2x mb-3"></i>
+                            <h4>E-mail Profissional</h4>
+                            <a href="mailto:santos27rai@gmail.com" class="text-decoration-none text-dark fw-bold contact-link">santos27rai@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" data-aos="flip-right" data-aos-delay="200">
+                        <div class="contact-info-card p-4 shadow-sm h-100">
+                            <i class="fab fa-linkedin fa-2x mb-3"></i>
+                            <h4>LinkedIn</h4>
+                            <a href="https://www.linkedin.com/in/raique-dos-santos-965458389/" target="_blank" class="text-decoration-none text-dark fw-bold contact-link">linkedin.com/in/raiquesantos</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" data-aos="flip-left" data-aos-delay="300">
+                        <div class="contact-info-card p-4 shadow-sm h-100">
+                            <i class="fab fa-instagram fa-2x mb-3"></i>
+                            <h4>Instagram</h4>
+                            <a href="https://instagram.com/eu.rai2227" target="_blank" class="text-decoration-none text-dark fw-bold contact-link">@eu.rai2227</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" data-aos="flip-right" data-aos-delay="400">
+                        <div class="contact-info-card p-4 shadow-sm h-100">
+                            <i class="fab fa-whatsapp fa-2x mb-3"></i>
+                            <h4>WhatsApp</h4>
+                            <a href="https://api.whatsapp.com/send?phone=5511911834338" target="_blank" class="text-decoration-none text-dark fw-bold contact-link">+55 (11) 91183-4338</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+    
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <div class="social-icons mb-3">
+                <a href="https://www.linkedin.com/in/raique-dos-santos-965458389/" class="text-white mx-2"><i class="fab fa-linkedin fa-2x"></i></a>
+                <a href="mailto:santos27rai@gmail.com" class="text-white mx-2"><i class="fas fa-envelope fa-2x"></i></a>
+                <a href="https://instagram.com/eu.rai2227" class="text-white mx-2"><i class="fab fa-instagram fa-2x"></i></a>
+            </div>
+            <p class="mb-0">Feito com dedicação e paixão por novas oportunidades | © 2025 Raique dos Santos Almeida</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Variáveis de Cor para Partículas ---
+            const PARTICLE_COLOR_LIGHT = '#6F4E37'; // Marrom Escuro Intenso (para fundo claro)
+            const PARTICLE_COLOR_DARK = '#F0F0F0'; // Branco ou Marrom Claríssimo (para fundo escuro)
+
+            // --- Configuração da Biblioteca de Animação (AOS) ---
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 150
+            });
+            
+            // --- Função para Inicializar ou Recarregar Particles.js ---
+            function loadParticles(color) {
+                // Remove a instância anterior se ela existir
+                if (window.pJSDom && window.pJSDom.length > 0) {
+                    window.pJSDom[0].pJS.fn.vendors.destroypJS();
+                    window.pJSDom = [];
+                }
+
+                particlesJS('particles-js', {
+                    "particles": {
+                        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                        "color": { "value": color }, // Usa a cor DINÂMICA
+                        "shape": { "type": "circle" },
+                        "opacity": { "value": 0.5 },
+                        "size": { "value": 3, "random": true },
+                        "line_linked": { "enable": true, "distance": 150, "color": color, "opacity": 0.4, "width": 1 }, // Linhas também usam a cor DINÂMICA
+                        "move": { "enable": true, "speed": 6 }
+                    },
+                    "interactivity": {
+                        "detect_on": "canvas",
+                        "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true }
+                    },
+                    "retina_detect": true
+                });
+            }
+
+            // Lógica para a rolagem da navbar (Mantido)
+            const navbar = document.getElementById('main-navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+            
+            // --- Lógica do Tema Claro/Escuro (Notebook Icon) ---
+            const body = document.body;
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const icon = themeToggleBtn.querySelector('i');
+            const localStorageKey = 'raiqueCVTheme';
+
+            /**
+             * Aplica o tema, atualiza o ícone do notebook e as partículas.
+             * @param {string} theme O tema a ser aplicado ('light' ou 'dark').
+             */
+            function applyTheme(theme) {
+                if (theme === 'dark') {
+                    body.classList.add('dark-theme');
+                    icon.classList.remove('fa-laptop'); 
+                    icon.classList.add('fa-laptop-code'); 
+                    loadParticles(PARTICLE_COLOR_DARK); // Partículas claras para fundo escuro
+                    localStorage.setItem(localStorageKey, 'dark');
+                } else {
+                    body.classList.remove('dark-theme');
+                    icon.classList.remove('fa-laptop-code'); 
+                    icon.classList.add('fa-laptop'); 
+                    loadParticles(PARTICLE_COLOR_LIGHT); // Partículas marrons para fundo claro
+                    localStorage.setItem(localStorageKey, 'light');
+                }
+            }
+
+            // 1. Carregar o tema da preferência do sistema ou do Local Storage
+            const savedTheme = localStorage.getItem(localStorageKey);
+            
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                applyTheme('dark'); 
+            } else {
+                 applyTheme('light'); // Padrão se não tiver nada
+            }
+
+            // 2. Adicionar o evento de clique no botão
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = body.classList.contains('dark-theme');
+                applyTheme(isDark ? 'light' : 'dark');
+            });
+        });
+    </script>
+</body>
+</html>
